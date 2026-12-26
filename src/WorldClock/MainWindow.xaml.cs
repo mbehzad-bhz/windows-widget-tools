@@ -13,12 +13,16 @@ public partial class MainWindow : Window
     private readonly CityList _cities;
     private readonly RowReorder _reorder;
 
-    public MainWindow()
+    private readonly UpdateStatus _updates;
+
+    public MainWindow(UpdateStatus updates)
     {
+        _updates = updates;
         _cities = new CityList(_settings.CityIds);
         UpdateRows();
         DataContext = _cities;
         InitializeComponent();
+        UpdateBar.DataContext = updates;
         _reorder = new RowReorder(Rows, _cities, Save);
         Topmost = _settings.AlwaysOnTop;
 
@@ -127,6 +131,8 @@ public partial class MainWindow : Window
         if (e.Key == Key.Escape && _reorder.Cancel())
             e.Handled = true;
     }
+
+    private async void OnUpdateClick(object sender, RoutedEventArgs e) => await _updates.InstallAsync();
 
     private void OnMenuOpened(object sender, RoutedEventArgs e)
     {

@@ -39,14 +39,20 @@ Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"; Comment: "Time a
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Registry]
-; The same entry as "Start with Windows" in the widget's own menu.
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "WorldClock"; ValueData: """{app}\{#AppExe}"""; Tasks: startup
+; The same entry as "Start with Windows" in the widget's own menu. An update leaves the user's choice alone.
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "WorldClock"; ValueData: """{app}\{#AppExe}"""; Tasks: startup; Check: not IsUpdate
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "WorldClock"; Flags: dontcreatekey uninsdeletevalue
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "Open {#AppName}"; Flags: nowait postinstall skipifsilent
 
 [Code]
+{ True when the widget itself started this installer, see UpdateStatus.cs. }
+function IsUpdate: Boolean;
+begin
+  Result := ExpandConstant('{param:UPDATE|0}') = '1';
+end;
+
 procedure QuitWidget;
 var
   ExitCode: Integer;
@@ -65,10 +71,16 @@ begin
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
+var
+  ExitCode: Integer;
 begin
-  { Also closes a copy that was started from another folder. }
   if CurStep = ssPostInstall then
+  begin
+    { Also closes a copy that was started from another folder. }
     QuitWidget;
+    if IsUpdate then
+      Exec(ExpandConstant('{app}\{#AppExe}'), '', '', SW_SHOWNORMAL, ewNoWait, ExitCode);
+  end;
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

@@ -7,7 +7,7 @@ internal sealed class TrayIcon : IDisposable
 {
     private readonly Forms.NotifyIcon _icon;
 
-    public TrayIcon(Action open, Action exit)
+    public TrayIcon(Action open, Action checkForUpdates, Action exit)
     {
         var startup = new Forms.ToolStripMenuItem("Start with Windows");
         startup.Click += (_, _) => StartupEntry.Set(!StartupEntry.IsEnabled);
@@ -15,6 +15,7 @@ internal sealed class TrayIcon : IDisposable
         var menu = new Forms.ContextMenuStrip();
         menu.Items.Add("Open", null, (_, _) => open());
         menu.Items.Add(startup);
+        menu.Items.Add("Check for updates", null, (_, _) => checkForUpdates());
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Exit", null, (_, _) => exit());
         menu.Opening += (_, _) => startup.Checked = StartupEntry.IsEnabled;
@@ -32,7 +33,11 @@ internal sealed class TrayIcon : IDisposable
             if (e.Button == Forms.MouseButtons.Left)
                 open();
         };
+        _icon.BalloonTipClicked += (_, _) => open();
     }
+
+    public void Notify(string message) =>
+        _icon.ShowBalloonTip(10_000, "World Clock", message, Forms.ToolTipIcon.Info);
 
     public void Dispose()
     {

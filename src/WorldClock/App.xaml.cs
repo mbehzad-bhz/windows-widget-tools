@@ -1,4 +1,6 @@
+using System.Net.Http;
 using System.Windows;
+using System.Windows.Threading;
 
 namespace WorldClock;
 
@@ -10,6 +12,9 @@ public partial class App : Application
     private EventWaitHandle? _showRequest;
     private EventWaitHandle? _quitRequest;
     private TrayIcon? _trayIcon;
+    private readonly UpdateStatus _updates =
+        new(new Updater(new HttpClient(), typeof(App).Assembly.GetName().Version!));
+    private readonly DispatcherTimer _updateTimer = new() { Interval = TimeSpan.FromSeconds(10) };
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -33,11 +38,30 @@ public partial class App : Application
         }
         _quitRequest = new EventWaitHandle(false, EventResetMode.AutoReset, QuitEvent);
 
-        var window = new MainWindow();
-        _trayIcon = new TrayIcon(window.BringForward, Shutdown);
+        var window = new MainWindow(_updates);
+        _trayIcon = new TrayIcon(window.BringForward, () => CheckForUpdates(asked: true), Shutdown);
         window.Show();
         OnRequest(_showRequest, window.BringForward);
         OnRequest(_quitRequest, Shutdown);
+
+        // First shortly after the start, when the network is likely to be ready, then a few times a day.
+        _updateTimer.Tick += (_, _) =>
+        {
+            _updateTimer.Interval = TimeSpan.FromHours(6);
+            CheckForUpdates(asked: false);
+        };
+        _updateTimer.Start();
+    }
+
+    private async void CheckForUpdates(bool asked)
+    {
+        var check = await _updates.CheckAsync();
+        if (check?.Version is { } version && (check.IsNew || asked))
+            _trayIcon?.Notify($"Version {version} is available. Open World Clock to update.");
+        else if (asked)
+            _trayIcon?.Notify(check is null
+                ? "Could not check for updates. Try again later."
+                : $"You have the latest version ({_updates.Current}).");
     }
 
     protected override void OnExit(ExitEventArgs e)
