@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using Microsoft.Win32;
@@ -10,8 +11,7 @@ public partial class MainWindow : Window
     private readonly Settings _settings = Settings.Load(Settings.DefaultPath);
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
     private readonly CityList _cities;
-    private CityRow? _pressedRow;
-    private double _pressedAt;
+    private readonly RowReorder _reorder;
 
     public MainWindow()
     {
@@ -19,6 +19,7 @@ public partial class MainWindow : Window
         UpdateRows();
         DataContext = _cities;
         InitializeComponent();
+        _reorder = new RowReorder(Rows, _cities, Save);
         Topmost = _settings.AlwaysOnTop;
 
         _timer.Tick += (_, _) => UpdateRows();
@@ -62,60 +63,55 @@ public partial class MainWindow : Window
         Save();
     }
 
-    private void OnAddCityClick(object sender, RoutedEventArgs e)
+    private void OnAddPopupOpened(object? sender, EventArgs e)
     {
-        AddPopup.IsOpen = false;
-        _cities.Add((City)((FrameworkElement)sender).DataContext);
-        Save();
+        SearchBox.Clear();
+        ShowLocations();
+        // The box can take the focus only once the popup is on screen.
+        Dispatcher.BeginInvoke(SearchBox.Focus, DispatcherPriority.Input);
+    }
+
+    private void OnSearchChanged(object sender, TextChangedEventArgs e) => ShowLocations();
+
+    private void ShowLocations()
+    {
+        var options = _cities.Options(SearchBox.Text);
+        Locations.ItemsSource = options;
+        Locations.Visibility = options.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        NoResults.Visibility = options.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
+        (Locations.Template.FindName("Scroller", Locations) as ScrollViewer)?.ScrollToTop();
+    }
+
+    // The tick itself is changed by the binding, which runs before this.
+    private void OnLocationClick(object sender, RoutedEventArgs e) => Save();
+
+    private void OnAddPopupKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape)
+        {
+            AddPopup.IsOpen = false;
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Enter && SearchBox.Text.Trim().Length > 0
+            && Locations.Items.Count > 0 && Locations.Items[0] is LocationOption first)
+        {
+            first.IsSelected = !first.IsSelected;
+            Save();
+            e.Handled = true;
+        }
     }
 
     private void OnRemoveCityClick(object sender, RoutedEventArgs e)
     {
-        _cities.Remove((CityRow)((FrameworkElement)sender).DataContext);
+        _cities.Remove(((CityRow)((FrameworkElement)sender).DataContext).City);
         Save();
     }
 
-    private void OnRowPressed(object sender, MouseButtonEventArgs e)
+    protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
-        if ((e.OriginalSource as FrameworkElement)?.DataContext is not CityRow row)
-            return;
-        _pressedRow = row;
-        _pressedAt = e.GetPosition(Rows).Y;
-        // The list holds the capture, because a row's visual is recreated when it moves.
-        Rows.CaptureMouse();
-    }
-
-    private void OnRowDragged(object sender, MouseEventArgs e)
-    {
-        if (e.LeftButton == MouseButtonState.Pressed)
-            DragRowTo(e.GetPosition(Rows).Y);
-    }
-
-    private void DragRowTo(double y)
-    {
-        if (_pressedRow is null)
-            return;
-        if (!_pressedRow.IsDragging && Math.Abs(y - _pressedAt) < SystemParameters.MinimumVerticalDragDistance)
-            return;
-
-        _pressedRow.IsDragging = true;
-        Rows.Cursor = Cursors.SizeNS;
-        var rowHeight = Rows.ActualHeight / _cities.Rows.Count;
-        _cities.Move(_pressedRow, (int)Math.Floor(y / rowHeight));
-    }
-
-    private void OnRowReleased(object sender, MouseButtonEventArgs e) => Rows.ReleaseMouseCapture();
-
-    private void OnRowDragEnded(object sender, MouseEventArgs e)
-    {
-        if (_pressedRow is null)
-            return;
-        var moved = _pressedRow.IsDragging;
-        _pressedRow.IsDragging = false;
-        _pressedRow = null;
-        Rows.Cursor = null;
-        if (moved)
-            Save();
+        base.OnPreviewKeyDown(e);
+        if (e.Key == Key.Escape && _reorder.Cancel())
+            e.Handled = true;
     }
 
     private void OnMenuOpened(object sender, RoutedEventArgs e)

@@ -16,11 +16,19 @@ public sealed class SettingsTests : IDisposable
     [Fact]
     public void Saved_settings_are_restored()
     {
-        new Settings { CityIds = ["tokyo", "tehran"], AlwaysOnTop = false, Left = 12, Top = 34 }.Save(FilePath);
+        new Settings { CityIds = ["JP/Tokyo", "IR/Tehran"], AlwaysOnTop = false, Left = 12, Top = 34 }.Save(FilePath);
         var loaded = Settings.Load(FilePath);
-        Assert.Equal(["tokyo", "tehran"], loaded.CityIds);
+        Assert.Equal(["JP/Tokyo", "IR/Tehran"], loaded.CityIds);
         Assert.False(loaded.AlwaysOnTop);
         Assert.Equal((12d, 34d), (loaded.Left, loaded.Top));
+    }
+
+    [Fact]
+    public void Cities_saved_by_the_first_version_are_kept_in_order()
+    {
+        Directory.CreateDirectory(_folder);
+        File.WriteAllText(FilePath, """{"CityIds":["los-angeles","berlin","sydney"]}""");
+        Assert.Equal(["US/Los Angeles", "DE/Berlin", "AU/Sydney"], Settings.Load(FilePath).CityIds);
     }
 
     [Theory]

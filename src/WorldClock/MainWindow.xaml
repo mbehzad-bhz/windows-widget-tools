@@ -38,7 +38,7 @@
                 <DockPanel>
                     <ToggleButton x:Name="AddButton" DockPanel.Dock="Right" Width="28" Height="28"
                                   Template="{StaticResource FlatButton}" Foreground="White" FontSize="20"
-                                  Content="+" ToolTip="Add location" AutomationProperties.Name="Add location"
+                                  Content="+" ToolTip="Choose locations" AutomationProperties.Name="Choose locations"
                                   IsChecked="{Binding IsOpen, ElementName=AddPopup, Mode=TwoWay}">
                         <ToggleButton.Style>
                             <Style TargetType="ToggleButton">
@@ -46,9 +46,6 @@
                                     <!-- A click on the button while the list is open only closes the list. -->
                                     <DataTrigger Binding="{Binding IsOpen, ElementName=AddPopup}" Value="True">
                                         <Setter Property="IsHitTestVisible" Value="False" />
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Available.Count}" Value="0">
-                                        <Setter Property="IsEnabled" Value="False" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
@@ -59,30 +56,87 @@
                 </DockPanel>
             </Border>
 
-            <Popup x:Name="AddPopup" PlacementTarget="{Binding ElementName=AddButton}" Placement="Bottom"
-                   StaysOpen="False" AllowsTransparency="True">
+            <Popup x:Name="AddPopup" PlacementTarget="{Binding ElementName=NavBar}" Placement="Bottom"
+                   StaysOpen="False" AllowsTransparency="True" Opened="OnAddPopupOpened" PreviewKeyDown="OnAddPopupKeyDown">
                 <Border Background="#FF262E40" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="10"
-                        Padding="4" MinWidth="170">
-                    <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto" Focusable="False">
-                        <ItemsControl x:Name="AvailableCities" ItemsSource="{Binding Available}" Focusable="False">
+                        Padding="6" Width="{Binding ActualWidth, ElementName=NavBar}">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top" Background="#1AFFFFFF" CornerRadius="6" Padding="8,6" Margin="0,0,0,6">
+                            <Grid>
+                                <TextBlock Text="Search city or country" Foreground="#98A2B8" FontSize="13" IsHitTestVisible="False">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBox x:Name="SearchBox" Background="Transparent" BorderThickness="0" Padding="0" Margin="-2,0"
+                                         Foreground="White" CaretBrush="White" FontSize="13"
+                                         AutomationProperties.Name="Search city or country" TextChanged="OnSearchChanged" />
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="NoResults" DockPanel.Dock="Top" Text="No locations found" Foreground="#98A2B8"
+                                   FontSize="13" Padding="8,6" Visibility="Collapsed" />
+                        <ItemsControl x:Name="Locations" Height="300" Focusable="False"
+                                      VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+                            <ItemsControl.Template>
+                                <ControlTemplate TargetType="ItemsControl">
+                                    <ScrollViewer x:Name="Scroller" CanContentScroll="True" VerticalScrollBarVisibility="Auto" Focusable="False">
+                                        <ItemsPresenter />
+                                    </ScrollViewer>
+                                </ControlTemplate>
+                            </ItemsControl.Template>
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <VirtualizingStackPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Button Template="{StaticResource FlatButton}" Content="{Binding Name}"
-                                            Foreground="White" FontSize="13" Padding="10,6"
-                                            HorizontalContentAlignment="Left" Click="OnAddCityClick" />
+                                    <CheckBox IsChecked="{Binding IsSelected}" Click="OnLocationClick"
+                                              AutomationProperties.Name="{Binding City.Id}">
+                                        <CheckBox.Template>
+                                            <ControlTemplate TargetType="CheckBox">
+                                                <Border x:Name="Face" Background="Transparent" CornerRadius="6" Padding="8,6">
+                                                    <DockPanel>
+                                                        <TextBlock x:Name="Tick" Text="✓" Width="20" Foreground="#7FD6A3" FontSize="13"
+                                                                   FontFamily="Segoe UI Symbol" Visibility="Hidden" />
+                                                        <TextBlock Text="{Binding City.Name}" Foreground="White" FontSize="13" />
+                                                        <TextBlock Text="{Binding City.Country}" Foreground="#98A2B8" FontSize="12"
+                                                                   Margin="12,0,0,0" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                                   TextTrimming="CharacterEllipsis" />
+                                                    </DockPanel>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter TargetName="Tick" Property="Visibility" Value="Visible" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="Face" Property="Background" Value="#26FFFFFF" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsKeyboardFocused" Value="True">
+                                                        <Setter TargetName="Face" Property="Background" Value="#26FFFFFF" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </CheckBox.Template>
+                                    </CheckBox>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                    </ScrollViewer>
+                    </DockPanel>
                 </Border>
             </Popup>
 
-            <ItemsControl x:Name="Rows" ItemsSource="{Binding Rows}" Focusable="False" Margin="0,4,0,0"
-                          MouseLeftButtonDown="OnRowPressed" MouseMove="OnRowDragged"
-                          MouseLeftButtonUp="OnRowReleased" LostMouseCapture="OnRowDragEnded">
+            <ItemsControl x:Name="Rows" ItemsSource="{Binding Rows}" Focusable="False" Margin="0,4,0,0">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border x:Name="Row" Background="Transparent" Padding="16,8,4,8">
+                        <Border x:Name="Row" Background="Transparent" CornerRadius="8" Margin="4,0" Padding="12,8,0,8">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
@@ -90,11 +144,13 @@
                                     <ColumnDefinition Width="26" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel VerticalAlignment="Center">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding Name}" Foreground="White" FontSize="15" FontWeight="SemiBold" />
+                                    <DockPanel ToolTip="{Binding City.Country}">
+                                        <TextBlock Text="{Binding City.Name}" Foreground="White" FontSize="15" FontWeight="SemiBold" />
                                         <TextBlock x:Name="Sky" Text="☾" Foreground="#9DB4E8" FontFamily="Segoe UI Symbol"
                                                    FontSize="13" Margin="6,0,0,0" VerticalAlignment="Center" />
-                                    </StackPanel>
+                                        <TextBlock Text="{Binding City.Country}" Foreground="#98A2B8" FontSize="11"
+                                                   Margin="6,2,6,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
                                     <TextBlock Text="{Binding Reading.Date}" Foreground="#C3CAD9" FontSize="12" Margin="0,2,0,0" />
                                     <TextBlock Text="{Binding Reading.Difference}" Foreground="#98A2B8" FontSize="11" Margin="0,1,0,0" />
                                 </StackPanel>
@@ -112,13 +168,20 @@
                                 <Setter TargetName="Sky" Property="Foreground" Value="#FFC857" />
                             </DataTrigger>
                             <Trigger SourceName="Row" Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Row" Property="Background" Value="#0FFFFFFF" />
                                 <Setter TargetName="Remove" Property="Visibility" Value="Visible" />
                             </Trigger>
                             <DataTrigger Binding="{Binding Items.Count, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="1">
                                 <Setter TargetName="Remove" Property="Visibility" Value="Hidden" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding IsDragging}" Value="True">
-                                <Setter TargetName="Row" Property="Background" Value="#33FFFFFF" />
+                                <Setter TargetName="Remove" Property="Visibility" Value="Hidden" />
+                                <Setter TargetName="Row" Property="Background" Value="#FF3A455C" />
+                                <Setter TargetName="Row" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.5" />
+                                    </Setter.Value>
+                                </Setter>
                             </DataTrigger>
                         </DataTemplate.Triggers>
                     </DataTemplate>

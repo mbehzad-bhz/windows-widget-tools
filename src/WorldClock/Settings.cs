@@ -10,6 +10,23 @@ public sealed class Settings
     public double? Left { get; set; }
     public double? Top { get; set; }
 
+    // The first version offered twelve cities under these names.
+    private static readonly Dictionary<string, string> FirstVersionIds = new()
+    {
+        ["berlin"] = "DE/Berlin",
+        ["tehran"] = "IR/Tehran",
+        ["toronto"] = "CA/Toronto",
+        ["new-york"] = "US/New York",
+        ["chicago"] = "US/Chicago",
+        ["denver"] = "US/Denver",
+        ["los-angeles"] = "US/Los Angeles",
+        ["london"] = "GB/London",
+        ["istanbul"] = "TR/Istanbul",
+        ["dubai"] = "AE/Dubai",
+        ["tokyo"] = "JP/Tokyo",
+        ["sydney"] = "AU/Sydney",
+    };
+
     public static string DefaultPath { get; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WorldClock", "settings.json");
 
@@ -28,7 +45,8 @@ public sealed class Settings
 
         settings ??= new Settings();
         settings.CityIds = (settings.CityIds ?? [])
-            .Where(id => City.All.Any(c => c.Id == id)).Distinct().ToList();
+            .Select(id => FirstVersionIds.GetValueOrDefault(id, id))
+            .Where(id => City.Find(id) is not null).Distinct().ToList();
         if (settings.CityIds.Count == 0)
             settings.CityIds = [.. City.DefaultIds];
         return settings;

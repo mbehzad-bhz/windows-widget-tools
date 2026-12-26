@@ -2,34 +2,28 @@ using System.Collections.ObjectModel;
 
 namespace WorldClock;
 
-/// <summary>The cities on the widget, in display order, and those that can still be added.</summary>
-public sealed class CityList
+/// <summary>The cities on the widget, in display order.</summary>
+public sealed class CityList(IEnumerable<string> cityIds)
 {
-    public CityList(IEnumerable<string> cityIds)
-    {
-        Rows = new(cityIds.Select(id => new CityRow(City.All.First(c => c.Id == id))));
-        Available = new(City.All.Except(Rows.Select(r => r.City)).OrderBy(c => c.Name, StringComparer.Ordinal));
-    }
+    public ObservableCollection<CityRow> Rows { get; } =
+        new(cityIds.Select(City.Find).OfType<City>().Select(c => new CityRow(c)));
 
-    public ObservableCollection<CityRow> Rows { get; }
-    public ObservableCollection<City> Available { get; }
+    public bool Contains(City city) => Rows.Any(r => r.City == city);
 
     public void Add(City city)
     {
-        if (!Available.Remove(city))
+        if (Contains(city))
             return;
         var row = new CityRow(city);
         row.Update(DateTimeOffset.UtcNow);
         Rows.Add(row);
     }
 
-    /// <summary>Removes a row. The last one stays, because an empty widget is of no use.</summary>
-    public void Remove(CityRow row)
+    /// <summary>Removes a city. The last one stays, because an empty widget is of no use.</summary>
+    public void Remove(City city)
     {
-        if (Rows.Count == 1 || !Rows.Remove(row))
-            return;
-        var index = Available.TakeWhile(c => string.CompareOrdinal(c.Name, row.Name) < 0).Count();
-        Available.Insert(index, row.City);
+        if (Rows.Count > 1 && Rows.FirstOrDefault(r => r.City == city) is { } row)
+            Rows.Remove(row);
     }
 
     public void Move(CityRow row, int index)
@@ -38,5 +32,14 @@ public sealed class CityList
         var to = Math.Clamp(index, 0, Rows.Count - 1);
         if (from >= 0 && from != to)
             Rows.Move(from, to);
+    }
+
+    /// <summary>The choices for a search. Without a query, the cities already shown come first.</summary>
+    public IReadOnlyList<LocationOption> Options(string query)
+    {
+        IEnumerable<City> cities = City.Search(query);
+        if (string.IsNullOrWhiteSpace(query))
+            cities = cities.OrderBy(c => Contains(c) ? 0 : 1);
+        return cities.Select(c => new LocationOption(c, this)).ToList();
     }
 }

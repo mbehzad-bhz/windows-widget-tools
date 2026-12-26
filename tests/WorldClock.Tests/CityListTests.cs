@@ -3,57 +3,64 @@ using Xunit;
 
 public class CityListTests
 {
-    private static string Shown(CityList list) => string.Join(",", list.Rows.Select(r => r.City.Id));
+    private static readonly City Tokyo = City.Find("JP/Tokyo")!;
 
-    [Fact]
-    public void Only_cities_not_shown_are_available_in_alphabetical_order()
-    {
-        var list = new CityList(["berlin", "tehran"]);
-        Assert.Equal(City.All.Count - 2, list.Available.Count);
-        Assert.DoesNotContain(list.Available, c => c.Id is "berlin" or "tehran");
-        Assert.Equal(list.Available.OrderBy(c => c.Name, StringComparer.Ordinal), list.Available);
-    }
+    private static string Shown(CityList list) => string.Join(",", list.Rows.Select(r => r.City.Name));
 
     [Fact]
     public void Added_city_goes_last_with_its_time_and_cannot_be_added_twice()
     {
-        var list = new CityList(["berlin"]);
-        var tokyo = City.All.Single(c => c.Id == "tokyo");
-        list.Add(tokyo);
-        list.Add(tokyo);
-        Assert.Equal("berlin,tokyo", Shown(list));
+        var list = new CityList(["DE/Berlin"]);
+        list.Add(Tokyo);
+        list.Add(Tokyo);
+        Assert.Equal("Berlin,Tokyo", Shown(list));
         Assert.NotNull(list.Rows[1].Reading);
-        Assert.DoesNotContain(tokyo, list.Available);
     }
 
     [Fact]
-    public void Removed_city_becomes_available_again_in_its_place()
+    public void Cities_can_be_removed_except_the_last()
     {
-        var list = new CityList(["berlin", "tehran"]);
-        list.Remove(list.Rows[0]);
-        Assert.Equal("tehran", Shown(list));
-        Assert.Equal(list.Available.OrderBy(c => c.Name, StringComparer.Ordinal), list.Available);
-        Assert.Contains(list.Available, c => c.Id == "berlin");
-    }
-
-    [Fact]
-    public void Last_city_cannot_be_removed()
-    {
-        var list = new CityList(["berlin"]);
-        list.Remove(list.Rows[0]);
-        Assert.Equal("berlin", Shown(list));
+        var list = new CityList(["DE/Berlin", "JP/Tokyo"]);
+        list.Remove(City.Find("DE/Berlin")!);
+        Assert.Equal("Tokyo", Shown(list));
+        list.Remove(Tokyo);
+        Assert.Equal("Tokyo", Shown(list));
     }
 
     [Theory]
-    [InlineData(0, 2, "tehran,toronto,berlin")]
-    [InlineData(2, 0, "toronto,berlin,tehran")]
-    [InlineData(1, 1, "berlin,tehran,toronto")]
-    [InlineData(0, 99, "tehran,toronto,berlin")]
-    [InlineData(2, -5, "toronto,berlin,tehran")]
+    [InlineData(0, 2, "Tehran,Toronto,Berlin")]
+    [InlineData(2, 0, "Toronto,Berlin,Tehran")]
+    [InlineData(1, 1, "Berlin,Tehran,Toronto")]
+    [InlineData(0, 99, "Tehran,Toronto,Berlin")]
+    [InlineData(2, -5, "Toronto,Berlin,Tehran")]
     public void Moving_reorders_and_stays_inside_the_list(int from, int to, string expected)
     {
-        var list = new CityList(["berlin", "tehran", "toronto"]);
+        var list = new CityList(["DE/Berlin", "IR/Tehran", "CA/Toronto"]);
         list.Move(list.Rows[from], to);
         Assert.Equal(expected, Shown(list));
+    }
+
+    [Fact]
+    public void Options_are_ticked_only_for_cities_on_the_widget()
+    {
+        var list = new CityList(["JP/Tokyo", "DE/Berlin"]);
+        var options = list.Options("");
+        Assert.Equal(City.All.Count, options.Count);
+        Assert.Equal(["Berlin", "Tokyo"], options.Where(o => o.IsSelected).Select(o => o.City.Name));
+        Assert.True(options[0].IsSelected && options[1].IsSelected && !options[2].IsSelected);
+    }
+
+    [Fact]
+    public void Ticking_adds_and_unticking_removes_but_the_last_tick_stays()
+    {
+        var list = new CityList(["DE/Berlin"]);
+        var tokyo = list.Options("tokyo").Single();
+        tokyo.IsSelected = true;
+        Assert.Equal("Berlin,Tokyo", Shown(list));
+        tokyo.IsSelected = false;
+        Assert.Equal("Berlin", Shown(list));
+        var berlin = list.Options("berlin").Single();
+        berlin.IsSelected = false;
+        Assert.True(berlin.IsSelected);
     }
 }

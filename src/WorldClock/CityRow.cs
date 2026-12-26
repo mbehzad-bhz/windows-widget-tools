@@ -11,7 +11,6 @@ public sealed class CityRow(City city) : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public City City => city;
-    public string Name => city.Name;
 
     public ClockReading? Reading
     {

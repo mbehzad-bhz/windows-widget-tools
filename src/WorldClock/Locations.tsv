@@ -1,0 +1,420 @@
+# Country code, country, city, time zone, extra search words.
+# A few cities name another zone with the same clock, because Windows can lack or misstate their own.
+CI	Côte d'Ivoire	Abidjan	Africa/Abidjan	Ivory Coast
+GH	Ghana	Accra	Africa/Accra
+US	United States	Adak	America/Adak	USA America
+PN	Pitcairn Islands	Adamstown	Pacific/Pitcairn
+ET	Ethiopia	Addis Ababa	Africa/Addis_Ababa
+AU	Australia	Adelaide	Australia/Adelaide
+YE	Yemen	Aden	Asia/Aden
+DZ	Algeria	Algiers	Africa/Algiers
+KZ	Kazakhstan	Almaty	Asia/Tashkent
+NU	Niue	Alofi	Pacific/Niue
+JO	Jordan	Amman	Asia/Amman
+NL	Netherlands	Amsterdam	Europe/Amsterdam	Holland
+RU	Russia	Anadyr	Asia/Anadyr	Russian Federation
+US	United States	Anchorage	America/Anchorage	USA America
+AD	Andorra	Andorra	Europe/Andorra
+MG	Madagascar	Antananarivo	Indian/Antananarivo
+WS	Samoa	Apia	Pacific/Apia
+KZ	Kazakhstan	Aqtau	Asia/Aqtau
+KZ	Kazakhstan	Aqtobe	Asia/Aqtobe
+BR	Brazil	Araguaína	America/Araguaina
+PG	Papua New Guinea	Arawa	Pacific/Bougainville
+TM	Turkmenistan	Ashgabat	Asia/Ashgabat
+ER	Eritrea	Asmara	Africa/Asmera
+RU	Russia	Astrakhan	Europe/Astrakhan	Russian Federation
+PY	Paraguay	Asunción	America/Buenos_Aires
+GR	Greece	Athens	Europe/Athens
+CA	Canada	Atikokan	America/Coral_Harbour
+KZ	Kazakhstan	Atyrau	Asia/Atyrau
+NZ	New Zealand	Auckland	Pacific/Auckland
+CK	Cook Islands	Avarua	Pacific/Rarotonga
+IQ	Iraq	Baghdad	Asia/Baghdad
+MX	Mexico	Bahía de Banderas	America/Bahia_Banderas
+AZ	Azerbaijan	Baku	Asia/Baku
+ML	Mali	Bamako	Africa/Bamako
+BN	Brunei	Bandar Seri Begawan	Asia/Brunei
+TH	Thailand	Bangkok	Asia/Bangkok
+CF	Central African Republic	Bangui	Africa/Bangui
+GM	Gambia	Banjul	Africa/Banjul
+RU	Russia	Barnaul	Asia/Barnaul	Russian Federation
+GP	Guadeloupe	Basse-Terre	America/Guadeloupe
+KN	St. Kitts & Nevis	Basseterre	America/St_Kitts
+LB	Lebanon	Beirut	Asia/Beirut
+RS	Serbia	Belgrade	Europe/Belgrade
+BZ	Belize	Belize City	America/Belize
+BR	Brazil	Belém	America/Belem
+DE	Germany	Berlin	Europe/Berlin
+US	United States	Beulah	America/North_Dakota/Beulah	USA America
+KG	Kyrgyzstan	Bishkek	Asia/Bishkek
+GW	Guinea-Bissau	Bissau	Africa/Bissau
+CA	Canada	Blanc-Sablon	America/Blanc-Sablon
+MW	Malawi	Blantyre	Africa/Blantyre
+BR	Brazil	Boa Vista	America/Boa_Vista
+CO	Colombia	Bogotá	America/Bogota
+US	United States	Boise	America/Boise	USA America
+MS	Montserrat	Brades	America/Montserrat
+SK	Slovakia	Bratislava	Europe/Bratislava
+CG	Republic of the Congo	Brazzaville	Africa/Brazzaville
+BB	Barbados	Bridgetown	America/Barbados
+AU	Australia	Brisbane	Australia/Brisbane
+AU	Australia	Broken Hill	Australia/Broken_Hill
+BE	Belgium	Brussels	Europe/Brussels
+RO	Romania	Bucharest	Europe/Bucharest
+HU	Hungary	Budapest	Europe/Budapest
+AR	Argentina	Buenos Aires	America/Buenos_Aires
+BI	Burundi	Bujumbura	Africa/Bujumbura
+DE	Germany	Büsingen	Europe/Busingen
+EG	Egypt	Cairo	Africa/Cairo
+CA	Canada	Cambridge Bay	America/Cambridge_Bay
+BR	Brazil	Campo Grande	America/Campo_Grande
+MX	Mexico	Cancún	America/Cancun
+VE	Venezuela	Caracas	America/Caracas
+MA	Morocco	Casablanca	Africa/Casablanca
+AQ	Antarctica	Casey	Asia/Singapore
+LC	St. Lucia	Castries	America/St_Lucia
+AR	Argentina	Catamarca	America/Catamarca
+GF	French Guiana	Cayenne	America/Cayenne
+US	United States	Center	America/North_Dakota/Center	USA America
+ES	Spain	Ceuta	Africa/Ceuta
+VI	U.S. Virgin Islands	Charlotte Amalie	America/St_Thomas
+NZ	New Zealand	Chatham Islands	Pacific/Chatham
+US	United States	Chicago	America/Chicago	USA America
+MX	Mexico	Chihuahua	America/Costa_Rica
+RU	Russia	Chita	Asia/Chita	Russian Federation
+MD	Moldova	Chișinău	Europe/Chisinau
+FM	Micronesia	Chuuk	Pacific/Truk
+MX	Mexico	Ciudad Juárez	America/Denver
+TC	Turks & Caicos Islands	Cockburn Town	America/Grand_Turk
+LK	Sri Lanka	Colombo	Asia/Colombo
+GN	Guinea	Conakry	Africa/Conakry
+DK	Denmark	Copenhagen	Europe/Copenhagen
+CL	Chile	Coyhaique	America/Punta_Arenas
+CA	Canada	Creston	America/Creston
+BR	Brazil	Cuiabá	America/Cuiaba
+AR	Argentina	Córdoba	America/Cordoba
+SN	Senegal	Dakar	Africa/Dakar
+SY	Syria	Damascus	Asia/Damascus
+GL	Greenland	Danmarkshavn	America/Danmarkshavn
+TZ	Tanzania	Dar es Salaam	Africa/Dar_es_Salaam
+AU	Australia	Darwin	Australia/Darwin
+AQ	Antarctica	Davis	Antarctica/Davis
+CA	Canada	Dawson Creek	America/Dawson_Creek
+CA	Canada	Dawson	America/Dawson
+US	United States	Denver	America/Denver	USA America
+US	United States	Detroit	America/Detroit	USA America
+BD	Bangladesh	Dhaka	Asia/Dhaka
+IO	British Indian Ocean Territory	Diego Garcia	Indian/Chagos
+TL	Timor-Leste	Dili	Asia/Dili	East Timor
+DJ	Djibouti	Djibouti	Africa/Djibouti
+QA	Qatar	Doha	Asia/Qatar
+CM	Cameroon	Douala	Africa/Douala
+IM	Isle of Man	Douglas	Europe/Isle_of_Man
+AE	United Arab Emirates	Dubai	Asia/Dubai	UAE Emirates
+IE	Ireland	Dublin	Europe/Dublin
+AQ	Antarctica	Dumont d'Urville	Antarctica/DumontDUrville
+TJ	Tajikistan	Dushanbe	Asia/Dushanbe
+CL	Chile	Easter Island	Pacific/Easter
+CA	Canada	Edmonton	America/Edmonton
+BR	Brazil	Eirunepé	America/Eirunepe
+AU	Australia	Eucla	Australia/Eucla
+TK	Tokelau	Fakaofo	Pacific/Fakaofo
+CY	Cyprus	Famagusta	Asia/Famagusta
+BR	Brazil	Fernando de Noronha	America/Noronha
+CX	Christmas Island	Flying Fish Cove	Indian/Christmas
+CA	Canada	Fort Nelson	America/Fort_Nelson
+MQ	Martinique	Fort-de-France	America/Martinique
+BR	Brazil	Fortaleza	America/Fortaleza
+SL	Sierra Leone	Freetown	Africa/Freetown
+TV	Tuvalu	Funafuti	Pacific/Funafuti
+PT	Portugal	Funchal	Atlantic/Madeira
+BW	Botswana	Gaborone	Africa/Gaborone
+EC	Ecuador	Galápagos Islands	Pacific/Galapagos
+PF	French Polynesia	Gambier Islands	Pacific/Gambier
+PS	Palestinian Territories	Gaza	Asia/Gaza
+KY	Cayman Islands	George Town	America/Cayman
+GY	Guyana	Georgetown	America/Guyana
+GI	Gibraltar	Gibraltar	Europe/Gibraltar
+CA	Canada	Glace Bay	America/Glace_Bay
+CA	Canada	Goose Bay	America/Goose_Bay
+GT	Guatemala	Guatemala City	America/Guatemala
+EC	Ecuador	Guayaquil	America/Guayaquil
+BL	St. Barthélemy	Gustavia	America/St_Barthelemy
+GU	Guam	Hagåtña	Pacific/Guam
+CA	Canada	Halifax	America/Halifax
+BM	Bermuda	Hamilton	Atlantic/Bermuda
+ZW	Zimbabwe	Harare	Africa/Harare
+CU	Cuba	Havana	America/Havana
+PS	Palestinian Territories	Hebron	Asia/Hebron
+FI	Finland	Helsinki	Europe/Helsinki
+MX	Mexico	Hermosillo	America/Hermosillo
+VN	Vietnam	Ho Chi Minh City	Asia/Saigon
+AU	Australia	Hobart	Australia/Hobart
+HK	Hong Kong	Hong Kong	Asia/Hong_Kong
+SB	Solomon Islands	Honiara	Pacific/Guadalcanal
+US	United States	Honolulu	Pacific/Honolulu	USA America
+MN	Mongolia	Hovd	Asia/Hovd
+US	United States	Indianapolis	America/Indianapolis	USA America
+CA	Canada	Inuvik	America/Inuvik
+CA	Canada	Iqaluit	America/Iqaluit
+RU	Russia	Irkutsk	Asia/Irkutsk	Russian Federation
+TR	Türkiye	Istanbul	Europe/Istanbul	Turkey
+GL	Greenland	Ittoqqortoormiit	America/Nuuk
+ID	Indonesia	Jakarta	Asia/Jakarta
+SH	St. Helena	Jamestown	Atlantic/St_Helena
+ID	Indonesia	Jayapura	Asia/Jayapura
+IL	Israel	Jerusalem	Asia/Jerusalem
+ZA	South Africa	Johannesburg	Africa/Johannesburg
+SS	South Sudan	Juba	Africa/Juba
+AR	Argentina	Jujuy	America/Jujuy
+US	United States	Juneau	America/Juneau	USA America
+AF	Afghanistan	Kabul	Asia/Kabul
+RU	Russia	Kaliningrad	Europe/Kaliningrad	Russian Federation
+RU	Russia	Kamchatka	Asia/Kamchatka	Russian Federation
+UG	Uganda	Kampala	Africa/Kampala
+KI	Kiribati	Kanton	Pacific/Enderbury
+PK	Pakistan	Karachi	Asia/Karachi
+NP	Nepal	Kathmandu	Asia/Katmandu
+RU	Russia	Khandyga	Asia/Khandyga	Russian Federation
+SD	Sudan	Khartoum	Africa/Khartoum
+RW	Rwanda	Kigali	Africa/Kigali
+GS	South Georgia & South Sandwich Islands	King Edward Point	Atlantic/South_Georgia
+JM	Jamaica	Kingston	America/Jamaica
+NF	Norfolk Island	Kingston	Pacific/Norfolk
+VC	St. Vincent & Grenadines	Kingstown	America/St_Vincent
+CD	DR Congo	Kinshasa	Africa/Kinshasa
+KI	Kiribati	Kiritimati	Pacific/Kiritimati
+RU	Russia	Kirov	Europe/Kirov	Russian Federation
+US	United States	Knox	America/Indiana/Knox	USA America
+IN	India	Kolkata	Asia/Calcutta
+FM	Micronesia	Kosrae	Pacific/Kosrae
+BQ	Caribbean Netherlands	Kralendijk	America/Kralendijk
+RU	Russia	Krasnoyarsk	Asia/Krasnoyarsk	Russian Federation
+MY	Malaysia	Kuala Lumpur	Asia/Kuala_Lumpur
+MY	Malaysia	Kuching	Asia/Kuching
+KW	Kuwait	Kuwait City	Asia/Kuwait
+MH	Marshall Islands	Kwajalein	Pacific/Kwajalein
+UA	Ukraine	Kyiv	Europe/Kiev
+BO	Bolivia	La Paz	America/La_Paz
+AR	Argentina	La Rioja	America/Argentina/La_Rioja
+EH	Western Sahara	Laayoune	Africa/El_Aaiun
+NG	Nigeria	Lagos	Africa/Lagos
+ES	Spain	Las Palmas	Atlantic/Canary
+GA	Gabon	Libreville	Africa/Libreville
+PE	Peru	Lima	America/Lima
+AU	Australia	Lindeman Island	Australia/Lindeman
+PT	Portugal	Lisbon	Europe/Lisbon
+SI	Slovenia	Ljubljana	Europe/Ljubljana
+TG	Togo	Lomé	Africa/Lome
+GB	United Kingdom	London	Europe/London	UK England Britain
+SJ	Svalbard & Jan Mayen	Longyearbyen	Arctic/Longyearbyen
+AU	Australia	Lord Howe Island	Australia/Lord_Howe
+US	United States	Los Angeles	America/Los_Angeles	USA America
+US	United States	Louisville	America/Louisville	USA America
+AO	Angola	Luanda	Africa/Luanda
+CD	DR Congo	Lubumbashi	Africa/Lubumbashi
+ZM	Zambia	Lusaka	Africa/Lusaka
+LU	Luxembourg	Luxembourg	Europe/Luxembourg
+MO	Macao	Macau	Asia/Macau
+BR	Brazil	Maceió	America/Maceio
+AU	Australia	Macquarie Island	Antarctica/Macquarie
+ES	Spain	Madrid	Europe/Madrid
+RU	Russia	Magadan	Asia/Magadan	Russian Federation
+MH	Marshall Islands	Majuro	Pacific/Majuro
+ID	Indonesia	Makassar	Asia/Makassar
+GQ	Equatorial Guinea	Malabo	Africa/Malabo
+MV	Maldives	Malé	Indian/Maldives
+YT	Mayotte	Mamoudzou	Indian/Mayotte
+NI	Nicaragua	Managua	America/Managua
+BH	Bahrain	Manama	Asia/Bahrain
+BR	Brazil	Manaus	America/Manaus
+PH	Philippines	Manila	Asia/Manila
+MZ	Mozambique	Maputo	Africa/Maputo
+US	United States	Marengo	America/Indiana/Marengo	USA America
+AX	Åland Islands	Mariehamn	Europe/Mariehamn
+MF	St. Martin	Marigot	America/Marigot
+PF	French Polynesia	Marquesas Islands	Pacific/Marquesas
+LS	Lesotho	Maseru	Africa/Maseru
+WF	Wallis & Futuna	Mata-Utu	Pacific/Wallis
+MX	Mexico	Matamoros	America/Matamoros
+AQ	Antarctica	Mawson	Antarctica/Mawson
+MX	Mexico	Mazatlán	America/Mazatlan
+SZ	Eswatini	Mbabane	Africa/Mbabane	Swaziland
+AQ	Antarctica	McMurdo	Antarctica/McMurdo
+AU	Australia	Melbourne	Australia/Melbourne
+AR	Argentina	Mendoza	America/Mendoza
+US	United States	Menominee	America/Menominee	USA America
+US	United States	Metlakatla	America/Metlakatla	USA America
+MX	Mexico	Mexico City	America/Mexico_City
+UM	U.S. Outlying Islands	Midway Atoll	Pacific/Midway
+BY	Belarus	Minsk	Europe/Minsk
+SO	Somalia	Mogadishu	Africa/Mogadishu
+MC	Monaco	Monaco	Europe/Monaco
+CA	Canada	Moncton	America/Moncton
+LR	Liberia	Monrovia	Africa/Monrovia
+MX	Mexico	Monterrey	America/Monterrey
+UY	Uruguay	Montevideo	America/Montevideo
+US	United States	Monticello	America/Kentucky/Monticello	USA America
+KM	Comoros	Moroni	Indian/Comoro
+RU	Russia	Moscow	Europe/Moscow	Russian Federation
+OM	Oman	Muscat	Asia/Muscat
+MX	Mexico	Mérida	America/Merida
+TD	Chad	N'Djamena	Africa/Ndjamena
+KE	Kenya	Nairobi	Africa/Nairobi
+BS	Bahamas	Nassau	America/Nassau
+US	United States	New Salem	America/North_Dakota/New_Salem	USA America
+US	United States	New York	America/New_York	USA America
+PW	Palau	Ngerulmud	Pacific/Palau
+NE	Niger	Niamey	Africa/Niamey
+CY	Cyprus	Nicosia	Asia/Nicosia
+US	United States	Nome	America/Nome	USA America
+MR	Mauritania	Nouakchott	Africa/Nouakchott
+NC	New Caledonia	Nouméa	Pacific/Noumea
+RU	Russia	Novokuznetsk	Asia/Novokuznetsk	Russian Federation
+RU	Russia	Novosibirsk	Asia/Novosibirsk	Russian Federation
+TO	Tonga	Nuku'alofa	Pacific/Tongatapu
+GL	Greenland	Nuuk	America/Godthab
+MX	Mexico	Ojinaga	America/Chicago
+RU	Russia	Omsk	Asia/Omsk	Russian Federation
+KZ	Kazakhstan	Oral	Asia/Oral
+AW	Aruba	Oranjestad	America/Aruba
+NO	Norway	Oslo	Europe/Oslo
+BF	Burkina Faso	Ouagadougou	Africa/Ouagadougou
+AS	American Samoa	Pago Pago	Pacific/Pago_Pago
+AQ	Antarctica	Palmer	Antarctica/Palmer
+PA	Panama	Panama City	America/Panama
+PF	French Polynesia	Papeete	Pacific/Tahiti
+SR	Suriname	Paramaribo	America/Paramaribo
+FR	France	Paris	Europe/Paris
+AU	Australia	Perth	Australia/Perth
+US	United States	Petersburg	America/Indiana/Petersburg	USA America
+SX	Sint Maarten	Philipsburg	America/Lower_Princes
+KH	Cambodia	Phnom Penh	Asia/Phnom_Penh
+US	United States	Phoenix	America/Phoenix	USA America
+ME	Montenegro	Podgorica	Europe/Podgorica
+FM	Micronesia	Pohnpei	Pacific/Ponape
+PT	Portugal	Ponta Delgada	Atlantic/Azores
+ID	Indonesia	Pontianak	Asia/Pontianak
+MU	Mauritius	Port Louis	Indian/Mauritius
+PG	Papua New Guinea	Port Moresby	Pacific/Port_Moresby
+VU	Vanuatu	Port Vila	Pacific/Efate
+TT	Trinidad & Tobago	Port of Spain	America/Port_of_Spain
+HT	Haiti	Port-au-Prince	America/Port-au-Prince
+TF	French Southern Territories	Port-aux-Français	Indian/Kerguelen
+BR	Brazil	Porto Velho	America/Porto_Velho
+BJ	Benin	Porto-Novo	Africa/Porto-Novo
+CZ	Czechia	Prague	Europe/Prague	Czech Republic
+CV	Cape Verde	Praia	Atlantic/Cape_Verde	Cabo Verde
+XK	Kosovo	Pristina	Europe/Belgrade
+CL	Chile	Punta Arenas	America/Punta_Arenas
+KP	North Korea	Pyongyang	Asia/Pyongyang	Korea
+GL	Greenland	Qaanaaq	America/Thule
+KZ	Kazakhstan	Qostanay	Asia/Tashkent
+KZ	Kazakhstan	Qyzylorda	Asia/Qyzylorda
+CA	Canada	Rankin Inlet	America/Rankin_Inlet
+BR	Brazil	Recife	America/Recife
+CA	Canada	Regina	America/Regina
+CA	Canada	Resolute	America/Resolute
+IS	Iceland	Reykjavik	Atlantic/Reykjavik
+LV	Latvia	Riga	Europe/Riga
+BR	Brazil	Rio Branco	America/Rio_Branco
+SA	Saudi Arabia	Riyadh	Asia/Riyadh
+VG	British Virgin Islands	Road Town	America/Tortola
+IT	Italy	Rome	Europe/Rome
+DM	Dominica	Roseau	America/Dominica
+AQ	Antarctica	Rothera	Antarctica/Rothera
+AR	Argentina	Río Gallegos	America/Argentina/Rio_Gallegos
+RE	Réunion	Saint-Denis	Indian/Reunion
+PM	St. Pierre & Miquelon	Saint-Pierre	America/Miquelon
+MP	Northern Mariana Islands	Saipan	Pacific/Saipan
+RU	Russia	Sakhalin	Asia/Sakhalin	Russian Federation
+AR	Argentina	Salta	America/Argentina/Salta
+BR	Brazil	Salvador	America/Bahia
+RU	Russia	Samara	Europe/Samara	Russian Federation
+UZ	Uzbekistan	Samarkand	Asia/Samarkand
+CR	Costa Rica	San José	America/Costa_Rica
+AR	Argentina	San Juan	America/Argentina/San_Juan
+PR	Puerto Rico	San Juan	America/Puerto_Rico
+AR	Argentina	San Luis	America/Argentina/San_Luis
+SM	San Marino	San Marino	Europe/San_Marino
+SV	El Salvador	San Salvador	America/El_Salvador
+BR	Brazil	Santarém	America/Santarem
+CL	Chile	Santiago	America/Santiago
+DO	Dominican Republic	Santo Domingo	America/Santo_Domingo
+BA	Bosnia & Herzegovina	Sarajevo	Europe/Sarajevo
+RU	Russia	Saratov	Europe/Saratov	Russian Federation
+KR	South Korea	Seoul	Asia/Seoul	Korea
+CN	China	Shanghai	Asia/Shanghai
+UA	Ukraine	Simferopol	Europe/Simferopol
+SG	Singapore	Singapore	Asia/Singapore
+US	United States	Sitka	America/Sitka	USA America
+MK	North Macedonia	Skopje	Europe/Skopje
+BG	Bulgaria	Sofia	Europe/Sofia
+RU	Russia	Srednekolymsk	Asia/Srednekolymsk	Russian Federation
+GD	Grenada	St. George's	America/Grenada
+JE	Jersey	St. Helier	Europe/Jersey
+AG	Antigua & Barbuda	St. John's	America/Antigua
+CA	Canada	St. John's	America/St_Johns
+GG	Guernsey	St. Peter Port	Europe/Guernsey
+FK	Falkland Islands	Stanley	Atlantic/Stanley
+SE	Sweden	Stockholm	Europe/Stockholm
+FJ	Fiji	Suva	Pacific/Fiji
+CA	Canada	Swift Current	America/Swift_Current
+AU	Australia	Sydney	Australia/Sydney
+AQ	Antarctica	Syowa	Antarctica/Syowa
+BR	Brazil	São Paulo	America/Sao_Paulo
+ST	São Tomé & Príncipe	São Tomé	Africa/Sao_Tome
+TW	Taiwan	Taipei	Asia/Taipei
+EE	Estonia	Tallinn	Europe/Tallinn
+KI	Kiribati	Tarawa	Pacific/Tarawa
+UZ	Uzbekistan	Tashkent	Asia/Tashkent
+GE	Georgia	Tbilisi	Asia/Tbilisi
+HN	Honduras	Tegucigalpa	America/Tegucigalpa
+IR	Iran	Tehran	Asia/Tehran
+US	United States	Tell City	America/Indiana/Tell_City	USA America
+AI	Anguilla	The Valley	America/Anguilla
+BT	Bhutan	Thimphu	Asia/Thimphu
+MX	Mexico	Tijuana	America/Tijuana
+AL	Albania	Tirana	Europe/Tirane
+JP	Japan	Tokyo	Asia/Tokyo
+RU	Russia	Tomsk	Asia/Tomsk	Russian Federation
+CA	Canada	Toronto	America/Toronto
+LY	Libya	Tripoli	Africa/Tripoli
+AR	Argentina	Tucumán	America/Argentina/Tucuman
+TN	Tunisia	Tunis	Africa/Tunis
+FO	Faroe Islands	Tórshavn	Atlantic/Faeroe
+MN	Mongolia	Ulaanbaatar	Asia/Ulaanbaatar
+RU	Russia	Ulyanovsk	Europe/Ulyanovsk	Russian Federation
+CN	China	Urumqi	Asia/Dhaka
+AR	Argentina	Ushuaia	America/Argentina/Ushuaia
+RU	Russia	Ust-Nera	Asia/Ust-Nera	Russian Federation
+LI	Liechtenstein	Vaduz	Europe/Vaduz
+MT	Malta	Valletta	Europe/Malta
+CA	Canada	Vancouver	America/Phoenix
+VA	Vatican City	Vatican City	Europe/Vatican
+US	United States	Vevay	America/Indiana/Vevay	USA America
+SC	Seychelles	Victoria	Indian/Mahe
+AT	Austria	Vienna	Europe/Vienna
+LA	Laos	Vientiane	Asia/Vientiane
+LT	Lithuania	Vilnius	Europe/Vilnius
+US	United States	Vincennes	America/Indiana/Vincennes	USA America
+RU	Russia	Vladivostok	Asia/Vladivostok	Russian Federation
+RU	Russia	Volgograd	Europe/Volgograd	Russian Federation
+AQ	Antarctica	Vostok	Asia/Tashkent
+UM	U.S. Outlying Islands	Wake Island	Pacific/Wake
+PL	Poland	Warsaw	Europe/Warsaw
+CC	Cocos (Keeling) Islands	West Island	Indian/Cocos
+CA	Canada	Whitehorse	America/Whitehorse
+CW	Curaçao	Willemstad	America/Curacao
+US	United States	Winamac	America/Indiana/Winamac	USA America
+NA	Namibia	Windhoek	Africa/Windhoek
+CA	Canada	Winnipeg	America/Winnipeg
+US	United States	Yakutat	America/Yakutat	USA America
+RU	Russia	Yakutsk	Asia/Yakutsk	Russian Federation
+MM	Myanmar	Yangon	Asia/Rangoon	Burma
+NR	Nauru	Yaren	Pacific/Nauru
+RU	Russia	Yekaterinburg	Asia/Yekaterinburg	Russian Federation
+AM	Armenia	Yerevan	Asia/Yerevan
+HR	Croatia	Zagreb	Europe/Zagreb
+CH	Switzerland	Zürich	Europe/Zurich
