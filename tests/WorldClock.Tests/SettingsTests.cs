@@ -16,11 +16,20 @@ public sealed class SettingsTests : IDisposable
     [Fact]
     public void Saved_settings_are_restored()
     {
-        new Settings { CityIds = ["JP/Tokyo", "IR/Tehran"], AlwaysOnTop = false, Left = 12, Top = 34 }.Save(FilePath);
+        new Settings { CityIds = ["JP/Tokyo", "IR/Tehran"], AlwaysOnTop = true, Left = 12, Top = 34 }.Save(FilePath);
         var loaded = Settings.Load(FilePath);
         Assert.Equal(["JP/Tokyo", "IR/Tehran"], loaded.CityIds);
-        Assert.False(loaded.AlwaysOnTop);
+        Assert.True(loaded.AlwaysOnTop);
         Assert.Equal((12d, 34d), (loaded.Left, loaded.Top));
+    }
+
+    [Fact]
+    public void Widget_is_not_on_top_unless_chosen_even_after_an_earlier_version()
+    {
+        Assert.False(Settings.Load(FilePath).AlwaysOnTop);
+        Directory.CreateDirectory(_folder);
+        File.WriteAllText(FilePath, """{"AlwaysOnTop":true}""");
+        Assert.False(Settings.Load(FilePath).AlwaysOnTop);
     }
 
     [Fact]

@@ -1,12 +1,17 @@
 using System.IO;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace WorldClock;
 
 public sealed class Settings
 {
     public List<string> CityIds { get; set; } = [.. City.DefaultIds];
-    public bool AlwaysOnTop { get; set; } = true;
+
+    // Stored under a new name: earlier versions saved "AlwaysOnTop": true without the user choosing it.
+    [JsonPropertyName("KeepOnTop")]
+    public bool AlwaysOnTop { get; set; }
+
     public double? Left { get; set; }
     public double? Top { get; set; }
 

@@ -55,6 +55,20 @@ public partial class MainWindow : Window
         Top = Math.Max(minTop, Math.Min(top, minTop + SystemParameters.VirtualScreenHeight - ActualHeight));
     }
 
+    /// <summary>Shows the widget again when it is hidden or behind other windows.</summary>
+    public void BringForward()
+    {
+        Show();
+        if (WindowState == WindowState.Minimized)
+            WindowState = WindowState.Normal;
+        Activate();
+        // Windows may refuse the activation; passing through topmost still raises the window.
+        Topmost = true;
+        Topmost = _settings.AlwaysOnTop;
+    }
+
+    private void OnMinimizeClick(object sender, RoutedEventArgs e) => Hide();
+
     private void OnNavBarDrag(object sender, MouseButtonEventArgs e)
     {
         DragMove();

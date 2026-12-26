@@ -1,0 +1,43 @@
+using Forms = System.Windows.Forms;
+
+namespace WorldClock;
+
+/// <summary>The icon next to the Windows clock, from which the widget is opened and closed.</summary>
+internal sealed class TrayIcon : IDisposable
+{
+    private readonly Forms.NotifyIcon _icon;
+
+    public TrayIcon(Action open, Action exit)
+    {
+        var startup = new Forms.ToolStripMenuItem("Start with Windows");
+        startup.Click += (_, _) => StartupEntry.Set(!StartupEntry.IsEnabled);
+
+        var menu = new Forms.ContextMenuStrip();
+        menu.Items.Add("Open", null, (_, _) => open());
+        menu.Items.Add(startup);
+        menu.Items.Add(new Forms.ToolStripSeparator());
+        menu.Items.Add("Exit", null, (_, _) => exit());
+        menu.Opening += (_, _) => startup.Checked = StartupEntry.IsEnabled;
+
+        using var image = typeof(TrayIcon).Assembly.GetManifestResourceStream("WorldClock.ico")!;
+        _icon = new Forms.NotifyIcon
+        {
+            Icon = new System.Drawing.Icon(image, Forms.SystemInformation.SmallIconSize),
+            Text = "World Clock",
+            ContextMenuStrip = menu,
+            Visible = true,
+        };
+        _icon.MouseClick += (_, e) =>
+        {
+            if (e.Button == Forms.MouseButtons.Left)
+                open();
+        };
+    }
+
+    public void Dispose()
+    {
+        // Hidden first, or Windows keeps showing the icon until the pointer passes over it.
+        _icon.Visible = false;
+        _icon.Dispose();
+    }
+}

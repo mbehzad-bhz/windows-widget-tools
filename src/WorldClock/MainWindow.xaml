@@ -36,6 +36,9 @@
             <Border x:Name="NavBar" Background="#14FFFFFF" CornerRadius="13,13,0,0" Padding="16,6,8,6"
                     MouseLeftButtonDown="OnNavBarDrag">
                 <DockPanel>
+                    <Button x:Name="MinimizeButton" DockPanel.Dock="Right" Width="28" Height="28"
+                            Template="{StaticResource FlatButton}" Foreground="White" FontSize="20"
+                            Content="–" ToolTip="Hide to notification area" AutomationProperties.Name="Hide to notification area" Click="OnMinimizeClick" />
                     <ToggleButton x:Name="AddButton" DockPanel.Dock="Right" Width="28" Height="28"
                                   Template="{StaticResource FlatButton}" Foreground="White" FontSize="20"
                                   Content="+" ToolTip="Choose locations" AutomationProperties.Name="Choose locations"
