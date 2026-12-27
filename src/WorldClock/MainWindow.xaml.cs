@@ -134,10 +134,10 @@ public partial class MainWindow : Window
 
     private async void OnUpdateClick(object sender, RoutedEventArgs e) => await _updates.InstallAsync();
 
-    private void OnMenuOpened(object sender, RoutedEventArgs e)
+    private async void OnMenuOpened(object sender, RoutedEventArgs e)
     {
         TopmostItem.IsChecked = Topmost;
-        StartupItem.IsChecked = StartupEntry.IsEnabled;
+        StartupItem.IsChecked = await StartupEntry.IsEnabledAsync();
     }
 
     private void OnTopmostClick(object sender, RoutedEventArgs e)
@@ -146,7 +146,8 @@ public partial class MainWindow : Window
         Save();
     }
 
-    private void OnStartupClick(object sender, RoutedEventArgs e) => StartupEntry.Set(StartupItem.IsChecked);
+    private async void OnStartupClick(object sender, RoutedEventArgs e) =>
+        await StartupEntry.SetAsync(StartupItem.IsChecked);
 
     private void OnExitClick(object sender, RoutedEventArgs e) => Close();
 

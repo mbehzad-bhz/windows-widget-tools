@@ -39,10 +39,16 @@ public partial class App : Application
         _quitRequest = new EventWaitHandle(false, EventResetMode.AutoReset, QuitEvent);
 
         var window = new MainWindow(_updates);
-        _trayIcon = new TrayIcon(window.BringForward, () => CheckForUpdates(asked: true), Shutdown);
+        _trayIcon = new TrayIcon(
+            window.BringForward,
+            StorePackage.IsCurrent ? null : () => CheckForUpdates(asked: true),
+            Shutdown);
         window.Show();
         OnRequest(_showRequest, window.BringForward);
         OnRequest(_quitRequest, Shutdown);
+
+        if (StorePackage.IsCurrent)
+            return;
 
         // First shortly after the start, when the network is likely to be ready, then a few times a day.
         _updateTimer.Tick += (_, _) =>

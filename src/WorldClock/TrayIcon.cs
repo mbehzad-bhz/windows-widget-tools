@@ -7,18 +7,19 @@ internal sealed class TrayIcon : IDisposable
 {
     private readonly Forms.NotifyIcon _icon;
 
-    public TrayIcon(Action open, Action checkForUpdates, Action exit)
+    public TrayIcon(Action open, Action? checkForUpdates, Action exit)
     {
         var startup = new Forms.ToolStripMenuItem("Start with Windows");
-        startup.Click += (_, _) => StartupEntry.Set(!StartupEntry.IsEnabled);
+        startup.Click += async (_, _) => await StartupEntry.SetAsync(!startup.Checked);
 
         var menu = new Forms.ContextMenuStrip();
         menu.Items.Add("Open", null, (_, _) => open());
         menu.Items.Add(startup);
-        menu.Items.Add("Check for updates", null, (_, _) => checkForUpdates());
+        if (checkForUpdates is not null)
+            menu.Items.Add("Check for updates", null, (_, _) => checkForUpdates());
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Exit", null, (_, _) => exit());
-        menu.Opening += (_, _) => startup.Checked = StartupEntry.IsEnabled;
+        menu.Opening += async (_, _) => startup.Checked = await StartupEntry.IsEnabledAsync();
 
         using var image = typeof(TrayIcon).Assembly.GetManifestResourceStream("WorldClock.ico")!;
         _icon = new Forms.NotifyIcon
