@@ -63,7 +63,7 @@ public partial class App : Application
     {
         var check = await _updates.CheckAsync();
         if (check?.Version is { } version && (check.IsNew || asked))
-            _trayIcon?.Notify($"Version {version} is available. Open World Clock to update.");
+            _trayIcon?.Notify($"Version {version} is available. Open Desk Tools Widgets to update.");
         else if (asked)
             _trayIcon?.Notify(check is null
                 ? "Could not check for updates. Try again later."

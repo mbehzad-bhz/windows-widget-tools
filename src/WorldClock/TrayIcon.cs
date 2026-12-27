@@ -25,7 +25,7 @@ internal sealed class TrayIcon : IDisposable
         _icon = new Forms.NotifyIcon
         {
             Icon = new System.Drawing.Icon(image, Forms.SystemInformation.SmallIconSize),
-            Text = "World Clock",
+            Text = "Desk Tools Widgets",
             ContextMenuStrip = menu,
             Visible = true,
         };
@@ -38,7 +38,7 @@ internal sealed class TrayIcon : IDisposable
     }
 
     public void Notify(string message) =>
-        _icon.ShowBalloonTip(10_000, "World Clock", message, Forms.ToolTipIcon.Info);
+        _icon.ShowBalloonTip(10_000, "Desk Tools Widgets", message, Forms.ToolTipIcon.Info);
 
     public void Dispose()
     {

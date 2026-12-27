@@ -9,8 +9,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <ApplicationIcon>WorldClock.ico</ApplicationIcon>
-    <Product>World Clock</Product>
-    <AssemblyTitle>World Clock</AssemblyTitle>
+    <Product>Desk Tools Widgets</Product>
+    <AssemblyTitle>Desk Tools Widgets</AssemblyTitle>
     <Version>1.2.0</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>

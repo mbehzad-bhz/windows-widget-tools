@@ -17,5 +17,5 @@ if (git tag --list $tag) { throw "$tag is already released. Raise <Version> in W
 if ($LASTEXITCODE) { throw 'The tests failed.' }
 & (Join-Path $PSScriptRoot 'build.ps1')
 
-gh release create $tag 'dist\WorldClockSetup.exe' --target $commit --title "World Clock $version" --generate-notes --latest
+gh release create $tag 'dist\WorldClockSetup.exe' --target $commit --title "Desk Tools Widgets $version" --generate-notes --latest
 if ($LASTEXITCODE) { throw 'The release could not be created.' }

@@ -1,6 +1,8 @@
-# World Clock privacy policy
+# Desk Tools Widgets privacy policy
 
-World Clock does not collect, store or share personal information.
+This policy also covers the version from GitHub, which was called World Clock up to version 1.1.0.
+
+Desk Tools Widgets does not collect, store or share personal information.
 
 - Your chosen locations, window position and preferences are saved only on your computer.
 - Times are calculated on your computer. No location service is used.

@@ -1,5 +1,5 @@
 ; Built by build.ps1, which passes SourceDir, OutputDir and AppVersion.
-#define AppName "World Clock"
+#define AppName "Desk Tools Widgets"
 #define AppExe "WorldClock.exe"
 
 [Setup]
@@ -30,6 +30,11 @@ OutputBaseFilename=WorldClockSetup
 [Tasks]
 Name: startup; Description: "Start {#AppName} with Windows"
 Name: desktopicon; Description: "Create a desktop shortcut"; Flags: unchecked
+
+[InstallDelete]
+; The shortcuts of version 1.1.0 and earlier, when the app was called World Clock.
+Type: files; Name: "{autoprograms}\World Clock.lnk"
+Type: files; Name: "{autodesktop}\World Clock.lnk"; Tasks: desktopicon
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs

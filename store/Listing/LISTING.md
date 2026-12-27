@@ -1,12 +1,14 @@
 # Store listing (English, United States)
 
+**Name:** Desk Tools Widgets
+
 **Short description**
 
 See the time and date anywhere in the world in a small desktop widget.
 
 **Description**
 
-World Clock keeps the time of the places that matter to you on your desktop.
+Desk Tools Widgets puts a world clock on your desktop, with the time of the places that matter to you.
 
 Each location shows its local time, its date, whether it is day or night there, and how far it is ahead of or behind
 you. Daylight saving time is taken into account.
@@ -34,5 +36,5 @@ world clock, time zones, desktop clock, widget, time difference, international t
 
 **Why the app needs `runFullTrust`** (asked under Submission options)
 
-World Clock is a WPF desktop app. It needs full trust to run as a desktop process and to show its icon in the
+Desk Tools Widgets is a WPF desktop app. It needs full trust to run as a desktop process and to show its icon in the
 notification area. It does not need administrator rights.
